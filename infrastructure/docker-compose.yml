@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - engine-core
+      - engine-media
+      - engine-logic
+      - engine-storage
+
+  engine-core:
+    build: ./engine-core
+
+  engine-media:
+    build: ./engine-media
+
+  engine-logic:
+    build: ./engine-logic
+
+  engine-storage:
+    build: ./engine-storage
